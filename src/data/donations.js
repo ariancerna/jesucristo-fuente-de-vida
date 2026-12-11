@@ -56,7 +56,7 @@ export const cashOptions = [
   {
     icon: 'church',
     title: 'Durante el Culto',
-    lines: ['Domingos 10:00 AM y 8:00 PM'],
+    lines: ['Domingos 7:00 PM'],
   },
   {
     icon: 'building',

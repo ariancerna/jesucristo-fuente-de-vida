@@ -18,7 +18,7 @@ export const timeline = [
   },
   {
     year: 'Actualidad',
-    text: 'Hoy la iglesia se encuentra más estable y fortalecida. Contamos con dos cultos y una asistencia aproximada de 80 a 100 personas. Además, hemos crecido en anexos y en diferentes puntos de reunión, realizando Casas de Bendición los martes y jueves, llevando la Palabra de Dios a más familias y alcanzando nuevas generaciones con el mensaje de Jesucristo.',
+    text: 'Hoy la iglesia se encuentra más estable y fortalecida. Contamos con un culto dominical y una asistencia aproximada de 80 a 100 personas. Además, hemos crecido en anexos y en diferentes puntos de reunión, realizando Casas de Bendición los martes y jueves, llevando la Palabra de Dios a más familias y alcanzando nuevas generaciones con el mensaje de Jesucristo.',
   },
 ]
 

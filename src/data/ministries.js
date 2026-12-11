@@ -100,8 +100,8 @@ export const ministries = [
       'Seguridad del templo',
       'Asistencia a visitantes',
     ],
-    scheduleLabel: 'Servicio:',
-    schedule: [{ strong: 'Sábado:', text: '6:00 PM - Servicio general' }],
+    scheduleLabel: 'Reunión:',
+    schedule: [{ strong: 'Viernes:', text: '7:00 PM - Reunión de encargados' }],
   },
 ]
 

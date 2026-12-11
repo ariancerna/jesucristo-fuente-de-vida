@@ -14,20 +14,26 @@ export const schedule = [
   {
     icon: 'sun',
     title: 'Culto Dominical',
-    time: '10:30 AM & 7:00 PM',
+    time: 'Domingo 7:00 PM',
     desc: 'Alabanza, adoración y predicación de la Palabra de Dios',
   },
   {
-    icon: 'users',
-    title: 'Reunión de Jóvenes',
-    time: 'Sábado 4:00 PM',
-    desc: 'Comunión y edificación para la nueva generación',
+    icon: 'shield',
+    title: 'Reunión de Encargados',
+    time: 'Viernes 7:00 PM',
+    desc: 'Encuentro del equipo de encargados para preparar el servicio y el cuidado de la iglesia',
   },
   {
     icon: 'book-open',
     title: 'Escuelita Bíblica',
     time: 'Sábado 10:00 AM',
     desc: 'Enseñanza bíblica para niños y adolescentes con amor',
+  },
+  {
+    icon: 'users',
+    title: 'Reunión de Jóvenes',
+    time: 'Sábado 4:00 PM',
+    desc: 'Comunión y edificación para la nueva generación',
   },
 ]
 
@@ -54,7 +60,7 @@ export const stats = [
   { value: 100, suffix: '', label: 'Asistentes por culto', prefix: '' },
   { value: 8, suffix: '', label: 'Anexos activos', prefix: '' },
   { value: 5, suffix: '', label: 'Ministerios', prefix: '' },
-  { value: 2, suffix: '', label: 'Cultos dominicales', prefix: '' },
+  { value: 1, suffix: '', label: 'Culto dominical', prefix: '' },
 ]
 
 export const anexos = [
