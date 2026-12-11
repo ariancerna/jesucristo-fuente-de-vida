@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import Icon from './Icon'
-import { site } from '../data/site'
+import { mostrarTelefono, site } from '../data/site'
 
 /**
  * WhatsApp siempre accesible y «volver arriba» cuando ya hay recorrido.
@@ -35,15 +35,17 @@ export default function FloatingActions() {
         )}
       </AnimatePresence>
 
-      <a
-        href={`https://wa.me/${site.phone.whatsapp}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Escríbenos por WhatsApp"
-        className="grid size-13 place-items-center rounded-full bg-gradient-to-b from-[#2ee06f] to-[#1eb857] text-white shadow-[0_10px_28px_-8px_rgb(30_184_87/0.6)] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95"
-      >
-        <Icon name="whatsapp" className="size-6" />
-      </a>
+      {mostrarTelefono && (
+        <a
+          href={`https://wa.me/${site.phone.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escríbenos por WhatsApp"
+          className="grid size-13 place-items-center rounded-full bg-gradient-to-b from-[#2ee06f] to-[#1eb857] text-white shadow-[0_10px_28px_-8px_rgb(30_184_87/0.6)] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95"
+        >
+          <Icon name="whatsapp" className="size-6" />
+        </a>
+      )}
     </div>
   )
 }

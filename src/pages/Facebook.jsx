@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero'
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal'
 import { Button, CtaBand, IconMark, Section, SectionHeader } from '../components/ui'
 
-import { site, socials } from '../data/site'
+import { mostrarTelefono, site, socials } from '../data/site'
 
 const FB_PAGE = 'https://www.facebook.com/jesucristofuentedevidahuaral'
 
@@ -131,20 +131,22 @@ export default function Facebook() {
                 ))}
               </Stagger>
 
-              <Reveal delay={0.1} className="mt-8">
-                <p className="text-[0.9rem] leading-relaxed text-ink-500 dark:text-ink-400">
-                  También puedes escribirnos directamente por WhatsApp al{' '}
-                  <a
-                    href={`https://wa.me/${site.phone.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300"
-                  >
-                    {site.phone.display}
-                  </a>
-                  .
-                </p>
-              </Reveal>
+              {mostrarTelefono && (
+                <Reveal delay={0.1} className="mt-8">
+                  <p className="text-[0.9rem] leading-relaxed text-ink-500 dark:text-ink-400">
+                    También puedes escribirnos directamente por WhatsApp al{' '}
+                    <a
+                      href={`https://wa.me/${site.phone.whatsapp}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300"
+                    >
+                      {site.phone.display}
+                    </a>
+                    .
+                  </p>
+                </Reveal>
+              )}
             </div>
 
             <Reveal delay={0.06}>

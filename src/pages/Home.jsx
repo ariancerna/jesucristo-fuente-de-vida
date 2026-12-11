@@ -17,7 +17,7 @@ import {
   VerseBlock,
 } from '../components/ui'
 
-import { maps, site } from '../data/site'
+import { maps, mostrarTelefono, site } from '../data/site'
 import { aboutCards, anexos, hero, schedule, stats, testimonials } from '../data/home'
 import { ministries } from '../data/ministries'
 
@@ -251,7 +251,10 @@ function Ministries() {
         <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ministries.map((m) => (
             <StaggerItem key={m.id}>
-              <Link to={`/ministerios#${m.id}`} className="card-hover group flex h-full flex-col p-7">
+              <Link
+                to={`/ministerios#${m.id}`}
+                className="card-hover group flex h-full flex-col p-7"
+              >
                 <div className="flex items-center gap-3.5">
                   <IconMark name={m.icon} size="sm" />
                   <h3 className="font-display text-lg font-bold">{m.name}</h3>
@@ -302,10 +305,7 @@ function Anexos() {
 
                 <ul className="mt-6 divide-y divide-ink-100 dark:divide-ink-800">
                   {zone.items.map((anexo) => (
-                    <li
-                      key={anexo.name}
-                      className="flex items-center justify-between gap-4 py-3.5"
-                    >
+                    <li key={anexo.name} className="flex items-center justify-between gap-4 py-3.5">
                       <span className="text-[0.97rem] font-medium text-ink-800 dark:text-ink-200">
                         {anexo.name}
                       </span>
@@ -387,8 +387,8 @@ function FacebookBand() {
                 Síguenos en Facebook
               </h2>
               <p className="mt-2 max-w-xl text-[0.97rem] leading-relaxed text-ink-600 dark:text-ink-300">
-                Fotos de los cultos, anuncios y palabras de aliento durante la semana. Mira
-                nuestras últimas publicaciones sin salir del sitio.
+                Fotos de los cultos, anuncios y palabras de aliento durante la semana. Mira nuestras
+                últimas publicaciones sin salir del sitio.
               </p>
             </div>
 
@@ -474,21 +474,23 @@ function Visit() {
             {/* dl con divs de agrupación: es HTML válido y da el par
                 etiqueta/valor correcto a los lectores de pantalla. */}
             <Stagger as="dl" className="mt-10 flex flex-col gap-3">
-              {contactItems.map((item) => (
-                <StaggerItem key={item.title}>
-                  <div className="card flex items-start gap-4 p-5">
-                    <IconMark name={item.icon} size="sm" />
-                    <div>
-                      <dt className="text-[0.78rem] font-bold tracking-[0.1em] text-ink-400 uppercase dark:text-ink-500">
-                        {item.title}
-                      </dt>
-                      <dd className="mt-1 text-[0.95rem] font-medium text-ink-800 dark:text-ink-200">
-                        {item.content}
-                      </dd>
+              {contactItems
+                .filter((item) => mostrarTelefono || item.icon !== 'phone')
+                .map((item) => (
+                  <StaggerItem key={item.title}>
+                    <div className="card flex items-start gap-4 p-5">
+                      <IconMark name={item.icon} size="sm" />
+                      <div>
+                        <dt className="text-[0.78rem] font-bold tracking-[0.1em] text-ink-400 uppercase dark:text-ink-500">
+                          {item.title}
+                        </dt>
+                        <dd className="mt-1 text-[0.95rem] font-medium text-ink-800 dark:text-ink-200">
+                          {item.content}
+                        </dd>
+                      </div>
                     </div>
-                  </div>
-                </StaggerItem>
-              ))}
+                  </StaggerItem>
+                ))}
             </Stagger>
           </div>
 

@@ -12,7 +12,7 @@ import {
   VerseBlock,
 } from '../components/ui'
 
-import { maps, site } from '../data/site'
+import { maps, mostrarTelefono, site } from '../data/site'
 import { expectSteps, faqs, newTestimonials, nextSteps, welcome } from '../data/nuevos'
 
 export default function Nuevos() {
@@ -149,22 +149,34 @@ export default function Nuevos() {
 
                 <StaggerItem>
                   <div className="card flex items-start gap-4 p-5">
-                    <IconMark name="phone" size="sm" />
+                    <IconMark name={mostrarTelefono ? 'phone' : 'mail'} size="sm" />
                     <div>
                       <h3 className="text-[0.78rem] font-bold tracking-[0.1em] text-ink-400 uppercase dark:text-ink-500">
                         ¿Necesitas ayuda?
                       </h3>
-                      <p className="mt-1 text-[0.97rem] text-ink-700 dark:text-ink-300">
-                        Llámanos:{' '}
-                        <a
-                          href={`tel:${site.phone.tel}`}
-                          className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300"
-                        >
-                          {site.phone.display}
-                        </a>
-                        <br />
-                        WhatsApp disponible
-                      </p>
+                      {mostrarTelefono ? (
+                        <p className="mt-1 text-[0.97rem] text-ink-700 dark:text-ink-300">
+                          Llámanos:{' '}
+                          <a
+                            href={`tel:${site.phone.tel}`}
+                            className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300"
+                          >
+                            {site.phone.display}
+                          </a>
+                          <br />
+                          WhatsApp disponible
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-[0.97rem] text-ink-700 dark:text-ink-300">
+                          Escríbenos:{' '}
+                          <a
+                            href={`mailto:${site.email}`}
+                            className="font-semibold break-all text-brand-700 underline underline-offset-4 dark:text-brand-300"
+                          >
+                            {site.email}
+                          </a>
+                        </p>
+                      )}
                     </div>
                   </div>
                 </StaggerItem>

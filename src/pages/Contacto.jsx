@@ -7,7 +7,7 @@ import PageHero from '../components/PageHero'
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal'
 import { Button, IconMark, Section, SectionHeader } from '../components/ui'
 
-import { maps, site, socials } from '../data/site'
+import { maps, mostrarTelefono, site, socials } from '../data/site'
 import {
   attentionSchedule,
   contactCards,
@@ -17,6 +17,11 @@ import {
 } from '../data/contact'
 
 const MAX_MENSAJE = 500
+
+/** Sin las tarjetas de teléfono y WhatsApp mientras dure la pausa (ver site.js). */
+const visibleContactCards = contactCards.filter(
+  (card) => mostrarTelefono || !['phone', 'whatsapp'].includes(card.icon),
+)
 
 const initialValues = {
   nombre: '',
@@ -119,7 +124,10 @@ function ContactForm() {
     try {
       const res = await fetch(site.formspree, {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
           nombre: values.nombre,
           email: values.email,
@@ -256,7 +264,8 @@ function ContactForm() {
         {status === 'error' && (
           <p className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5 text-[0.9rem] font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
             <Icon name="info" className="mt-0.5 size-4 shrink-0" />
-            No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.
+            No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos{' '}
+            {mostrarTelefono ? 'por WhatsApp' : `a ${site.email}`}.
           </p>
         )}
 
@@ -298,8 +307,10 @@ export default function Contacto() {
             align="center"
           />
 
-          <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {contactCards.map((card) => (
+          <Stagger
+            className={`mt-14 grid gap-5 sm:grid-cols-2 ${mostrarTelefono ? 'lg:grid-cols-4' : 'mx-auto max-w-3xl'}`}
+          >
+            {visibleContactCards.map((card) => (
               <StaggerItem key={card.title}>
                 <div className="card-hover h-full p-6">
                   <IconMark name={card.icon} size="sm" />

@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from '../components/Reveal'
 import { Button, CtaBand, IconMark, Section, SectionHeader } from '../components/ui'
 
 import { beliefs, mission, team, timeline, values, vision } from '../data/about'
+import { ocultarDatosPastorales } from '../data/site'
 
 /* --- Historia: carril vertical con hitos --- */
 function Timeline() {
@@ -148,42 +149,44 @@ export default function Nosotros() {
         </div>
       </Section>
 
-      {/* ---------- EQUIPO PASTORAL ---------- */}
-      <Section tone="muted">
-        <div className="container-page">
-          <SectionHeader
-            overline="Liderazgo"
-            title="Nuestro equipo pastoral"
-            subtitle="Líderes comprometidos con el servicio a Dios."
-            align="center"
-          />
+      {/* ---------- EQUIPO PASTORAL (oculto durante la pausa, ver site.js) ---------- */}
+      {!ocultarDatosPastorales && (
+        <Section tone="muted">
+          <div className="container-page">
+            <SectionHeader
+              overline="Liderazgo"
+              title="Nuestro equipo pastoral"
+              subtitle="Líderes comprometidos con el servicio a Dios."
+              align="center"
+            />
 
-          <div className="mx-auto mt-14 grid max-w-3xl gap-8 sm:grid-cols-2">
-            {team.map((person, i) => (
-              <Reveal key={person.name} delay={i * 0.08}>
-                <article className="card-hover overflow-hidden">
-                  <SmartImage
-                    src={person.image}
-                    alt={person.name}
-                    ratio="4/5"
-                    sizes="(max-width: 640px) 100vw, 380px"
-                  />
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-bold">{person.name}</h3>
-                    <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[0.78rem] font-bold text-brand-800 dark:bg-brand-500/10 dark:text-brand-200">
-                      <Icon name="cross" className="size-3" />
-                      {person.role}
-                    </p>
-                    <p className="mt-3.5 text-[0.93rem] leading-relaxed text-ink-500 dark:text-ink-400">
-                      {person.bio}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+            <div className="mx-auto mt-14 grid max-w-3xl gap-8 sm:grid-cols-2">
+              {team.map((person, i) => (
+                <Reveal key={person.name} delay={i * 0.08}>
+                  <article className="card-hover overflow-hidden">
+                    <SmartImage
+                      src={person.image}
+                      alt={person.name}
+                      ratio="4/5"
+                      sizes="(max-width: 640px) 100vw, 380px"
+                    />
+                    <div className="p-6">
+                      <h3 className="font-display text-xl font-bold">{person.name}</h3>
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[0.78rem] font-bold text-brand-800 dark:bg-brand-500/10 dark:text-brand-200">
+                        <Icon name="cross" className="size-3" />
+                        {person.role}
+                      </p>
+                      <p className="mt-3.5 text-[0.93rem] leading-relaxed text-ink-500 dark:text-ink-400">
+                        {person.bio}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       <CtaBand
         overline="Te esperamos"

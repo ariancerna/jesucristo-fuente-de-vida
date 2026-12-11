@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from '../components/Reveal'
 import { Button, CtaBand, IconMark, Section, SectionHeader, VerseBlock } from '../components/ui'
 
 import { ministries, ministriesIntro } from '../data/ministries'
-import { whatsappLink } from '../data/site'
+import { mostrarTelefono, whatsappLink } from '../data/site'
 
 function MinistryDetail({ ministry, index, reversed }) {
   return (
@@ -73,17 +73,28 @@ function MinistryDetail({ ministry, index, reversed }) {
           </div>
 
           <div className="mt-7">
-            <Button
-              href={whatsappLink(
-                `Hola, bendiciones. Deseo información para unirme al ${ministry.title}. Muchas gracias.`,
-              )}
-              external
-              variant="secondary"
-              icon="whatsapp"
-              aria-label={`Unirme al ${ministry.title} por WhatsApp`}
-            >
-              Unirme al ministerio
-            </Button>
+            {mostrarTelefono ? (
+              <Button
+                href={whatsappLink(
+                  `Hola, bendiciones. Deseo información para unirme al ${ministry.title}. Muchas gracias.`,
+                )}
+                external
+                variant="secondary"
+                icon="whatsapp"
+                aria-label={`Unirme al ${ministry.title} por WhatsApp`}
+              >
+                Unirme al ministerio
+              </Button>
+            ) : (
+              <Button
+                to="/contacto"
+                variant="secondary"
+                icon="send"
+                aria-label={`Unirme al ${ministry.title}: escríbenos desde Contacto`}
+              >
+                Unirme al ministerio
+              </Button>
+            )}
           </div>
         </Reveal>
       </div>

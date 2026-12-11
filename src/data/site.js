@@ -1,5 +1,27 @@
 /** Datos globales de la iglesia. Un solo lugar para cambiarlos en todo el sitio. */
 
+/**
+ * PAUSA TEMPORAL (pedida por el pastor el 11/12/2026, por un mes).
+ *
+ * Mientras esté en `true` se ocultan en todo el sitio:
+ *   - el teléfono y WhatsApp (menú, pie, botón flotante, Inicio, Contacto,
+ *     Nuevos, Ministerios, Facebook),
+ *   - la sección «Nuestro equipo pastoral» de Nosotros,
+ *   - la cuenta BCP y el Yape de Donaciones.
+ *
+ * Los datos NO se han borrado: siguen aquí (`site.phone`), en `about.js`
+ * (`team`) y en `donations.js` (`bankDetails`, `yape`).
+ *
+ * Para volver a mostrarlo todo:
+ *   1. Cambia esto a `false`.
+ *   2. En index.html, vuelve a poner en el JSON-LD, debajo de "description":
+ *        "telephone": "+51981419472",
+ */
+export const ocultarDatosPastorales = true
+
+/** Atajo legible para los componentes. */
+export const mostrarTelefono = !ocultarDatosPastorales
+
 export const site = {
   name: 'Jesucristo Fuente de Vida',
   fullName: 'Jesucristo Fuente de Vida para Todas las Generaciones',
@@ -35,8 +57,16 @@ export const socials = [
     href: 'https://www.facebook.com/jesucristofuentedevidahuaral',
     icon: 'facebook',
   },
-  { name: 'Instagram', href: 'https://www.instagram.com/somosjfdvg/', icon: 'instagram' },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@somosjfdvg', icon: 'tiktok' },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/somosjfdvg/',
+    icon: 'instagram',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@somosjfdvg',
+    icon: 'tiktok',
+  },
 ]
 
 /* Facebook no va en la barra principal: vive en el pie, y Blog ya enlaza a

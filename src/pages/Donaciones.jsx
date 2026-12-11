@@ -8,16 +8,10 @@ import SmartImage from '../components/SmartImage'
 import Accordion from '../components/Accordion'
 import Counter from '../components/Counter'
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal'
-import {
-  Button,
-  CtaBand,
-  IconMark,
-  Section,
-  SectionHeader,
-  VerseBlock,
-} from '../components/ui'
+import { Button, CtaBand, IconMark, Section, SectionHeader, VerseBlock } from '../components/ui'
 
 import { bankDetails, cashOptions, donationFaqs, usage, whyDonate, yape } from '../data/donations'
+import { ocultarDatosPastorales } from '../data/site'
 
 /** Barra de porcentaje que se llena al entrar en pantalla. */
 function UsageBar({ percentage }) {
@@ -150,72 +144,86 @@ export default function Donaciones() {
           <SectionHeader
             overline="Elige tu método"
             title="Formas de donar"
-            subtitle="Elige el que más te convenga. Todos llegan al mismo sitio."
+            subtitle={
+              ocultarDatosPastorales
+                ? 'Por ahora recibimos las ofrendas en efectivo, durante los cultos o en nuestra oficina.'
+                : 'Elige el que más te convenga. Todos llegan al mismo sitio.'
+            }
             align="center"
           />
 
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            {/* Transferencia bancaria */}
-            <Reveal>
-              <article className="card-hover flex h-full flex-col p-7">
-                <div className="flex items-center gap-3.5">
-                  <IconMark name="landmark" size="sm" />
-                  <h3 className="font-display text-lg font-bold">Transferencia bancaria</h3>
-                </div>
-                <p className="mt-3 text-[0.93rem] text-ink-500 dark:text-ink-400">
-                  Realiza tu donación directamente a nuestra cuenta bancaria.
-                </p>
-
-                <dl className="mt-6 flex-1 divide-y divide-ink-100 rounded-2xl border border-ink-100 px-4 dark:divide-ink-800 dark:border-ink-800">
-                  {bankDetails.map((d) => (
-                    <div key={d.label} className="flex flex-wrap items-baseline gap-x-4 py-2.5">
-                      <dt className="min-w-[8.5rem] text-[0.82rem] font-medium text-ink-400 dark:text-ink-500">
-                        {d.label}
-                      </dt>
-                      <dd className="tabular flex-1 text-[0.9rem] font-bold text-ink-900 dark:text-ink-100">
-                        {d.value}
-                      </dd>
+          <div
+            className={
+              ocultarDatosPastorales
+                ? 'mx-auto mt-14 grid max-w-md gap-5'
+                : 'mt-14 grid gap-5 lg:grid-cols-3'
+            }
+          >
+            {/* Transferencia bancaria y Yape: ocultos durante la pausa (ver site.js) */}
+            {!ocultarDatosPastorales && (
+              <>
+                <Reveal>
+                  <article className="card-hover flex h-full flex-col p-7">
+                    <div className="flex items-center gap-3.5">
+                      <IconMark name="landmark" size="sm" />
+                      <h3 className="font-display text-lg font-bold">Transferencia bancaria</h3>
                     </div>
-                  ))}
-                </dl>
+                    <p className="mt-3 text-[0.93rem] text-ink-500 dark:text-ink-400">
+                      Realiza tu donación directamente a nuestra cuenta bancaria.
+                    </p>
 
-                <Button
-                  variant="secondary"
-                  className="mt-6 w-full"
-                  icon={copied ? 'check' : 'copy'}
-                  onClick={copyBankDetails}
-                >
-                  {copied ? 'Datos copiados' : 'Copiar datos'}
-                </Button>
-              </article>
-            </Reveal>
+                    <dl className="mt-6 flex-1 divide-y divide-ink-100 rounded-2xl border border-ink-100 px-4 dark:divide-ink-800 dark:border-ink-800">
+                      {bankDetails.map((d) => (
+                        <div key={d.label} className="flex flex-wrap items-baseline gap-x-4 py-2.5">
+                          <dt className="min-w-[8.5rem] text-[0.82rem] font-medium text-ink-400 dark:text-ink-500">
+                            {d.label}
+                          </dt>
+                          <dd className="tabular flex-1 text-[0.9rem] font-bold text-ink-900 dark:text-ink-100">
+                            {d.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
 
-            {/* Yape / Plin */}
-            <Reveal delay={0.06}>
-              <article className="card-hover flex h-full flex-col p-7">
-                <div className="flex items-center gap-3.5">
-                  <IconMark name="smartphone" size="sm" />
-                  <h3 className="font-display text-lg font-bold">Yape / Plin</h3>
-                </div>
-                <p className="mt-3 text-[0.93rem] text-ink-500 dark:text-ink-400">
-                  Dona de forma rápida y segura con tu celular.
-                </p>
+                    <Button
+                      variant="secondary"
+                      className="mt-6 w-full"
+                      icon={copied ? 'check' : 'copy'}
+                      onClick={copyBankDetails}
+                    >
+                      {copied ? 'Datos copiados' : 'Copiar datos'}
+                    </Button>
+                  </article>
+                </Reveal>
 
-                <div className="mx-auto mt-6 w-full max-w-[13rem] overflow-hidden rounded-2xl border-4 border-brand-100 shadow-[var(--shadow-soft)] dark:border-brand-500/20 dark:shadow-none">
-                  <SmartImage src={yape.qr} alt="Código QR de Yape" ratio="1/1" sizes="220px" />
-                </div>
+                {/* Yape / Plin */}
+                <Reveal delay={0.06}>
+                  <article className="card-hover flex h-full flex-col p-7">
+                    <div className="flex items-center gap-3.5">
+                      <IconMark name="smartphone" size="sm" />
+                      <h3 className="font-display text-lg font-bold">Yape / Plin</h3>
+                    </div>
+                    <p className="mt-3 text-[0.93rem] text-ink-500 dark:text-ink-400">
+                      Dona de forma rápida y segura con tu celular.
+                    </p>
 
-                <p className="tabular mt-6 text-center font-display text-2xl font-bold text-ink-900 dark:text-ink-50">
-                  {yape.number}
-                </p>
-                <p className="mt-auto pt-4 text-center text-[0.85rem] text-ink-500 dark:text-ink-400">
-                  {yape.note}
-                </p>
-              </article>
-            </Reveal>
+                    <div className="mx-auto mt-6 w-full max-w-[13rem] overflow-hidden rounded-2xl border-4 border-brand-100 shadow-[var(--shadow-soft)] dark:border-brand-500/20 dark:shadow-none">
+                      <SmartImage src={yape.qr} alt="Código QR de Yape" ratio="1/1" sizes="220px" />
+                    </div>
+
+                    <p className="tabular mt-6 text-center font-display text-2xl font-bold text-ink-900 dark:text-ink-50">
+                      {yape.number}
+                    </p>
+                    <p className="mt-auto pt-4 text-center text-[0.85rem] text-ink-500 dark:text-ink-400">
+                      {yape.note}
+                    </p>
+                  </article>
+                </Reveal>
+              </>
+            )}
 
             {/* Efectivo */}
-            <Reveal delay={0.12}>
+            <Reveal delay={ocultarDatosPastorales ? 0 : 0.12}>
               <article className="card-hover flex h-full flex-col p-7">
                 <div className="flex items-center gap-3.5">
                   <IconMark name="banknote" size="sm" />

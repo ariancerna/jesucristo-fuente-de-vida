@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
-import { footerLinks, site, socials } from '../data/site'
+import { footerLinks, mostrarTelefono, site, socials } from '../data/site'
 
 function LinkColumn({ group }) {
   return (
@@ -92,12 +92,14 @@ export default function Footer() {
                 <Icon name="map-pin" className="mt-1 size-3.5 shrink-0 text-brand-400" />
                 <span>{site.address.full}</span>
               </li>
-              <li className="flex gap-3">
-                <Icon name="phone" className="mt-1 size-3.5 shrink-0 text-brand-400" />
-                <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-white">
-                  {site.phone.display}
-                </a>
-              </li>
+              {mostrarTelefono && (
+                <li className="flex gap-3">
+                  <Icon name="phone" className="mt-1 size-3.5 shrink-0 text-brand-400" />
+                  <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-white">
+                    {site.phone.display}
+                  </a>
+                </li>
+              )}
               <li className="flex gap-3">
                 <Icon name="mail" className="mt-1 size-3.5 shrink-0 text-brand-400" />
                 <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">

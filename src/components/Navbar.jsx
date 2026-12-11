@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import Icon from './Icon'
 import useTheme from '../hooks/useTheme'
-import { navLinks, site } from '../data/site'
+import { mostrarTelefono, navLinks, site } from '../data/site'
 
 function ThemeToggle({ onDark }) {
   const { isDark, toggle } = useTheme()
@@ -135,19 +135,21 @@ export default function Navbar() {
             <div className="flex items-center gap-1.5">
               <ThemeToggle onDark={overHero} />
 
-              <a
-                href={`https://wa.me/${site.phone.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`hidden h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-all active:scale-[0.98] xl:inline-flex ${
-                  overHero
-                    ? 'border border-white/30 text-white hover:border-white/60 hover:bg-white/10'
-                    : 'bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_20px_-8px_rgb(53_122_189/0.55)] hover:from-brand-400 hover:to-brand-600'
-                }`}
-              >
-                <Icon name="whatsapp" className="size-4" />
-                Escríbenos
-              </a>
+              {mostrarTelefono && (
+                <a
+                  href={`https://wa.me/${site.phone.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`hidden h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-all active:scale-[0.98] xl:inline-flex ${
+                    overHero
+                      ? 'border border-white/30 text-white hover:border-white/60 hover:bg-white/10'
+                      : 'bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_8px_20px_-8px_rgb(53_122_189/0.55)] hover:from-brand-400 hover:to-brand-600'
+                  }`}
+                >
+                  <Icon name="whatsapp" className="size-4" />
+                  Escríbenos
+                </a>
+              )}
 
               <button
                 ref={toggleRef}
@@ -218,7 +220,11 @@ export default function Navbar() {
                     key={link.to}
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: 0.05 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      duration: 0.3,
+                      delay: 0.05 + i * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     <NavLink
                       to={link.to}
@@ -235,7 +241,10 @@ export default function Navbar() {
                         <>
                           {link.label}
                           {isActive && (
-                            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-brand-500"
+                            />
                           )}
                         </>
                       )}
@@ -245,24 +254,30 @@ export default function Navbar() {
               </ul>
 
               <div className="mt-auto border-t border-ink-100 p-5 dark:border-ink-800">
-                <a
-                  href={`https://wa.me/${site.phone.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-500 to-brand-600 text-[0.95rem] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-all hover:from-brand-400 hover:to-brand-600 active:scale-[0.98]"
-                >
-                  <Icon name="whatsapp" className="size-4" />
-                  Escríbenos por WhatsApp
-                </a>
-
-                <div className="mt-5 space-y-1 text-sm text-ink-500 dark:text-ink-400">
-                  <p>{site.address.full}</p>
+                {mostrarTelefono && (
                   <a
-                    href={`tel:${site.phone.tel}`}
-                    className="block font-semibold text-ink-700 hover:underline dark:text-ink-200"
+                    href={`https://wa.me/${site.phone.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-500 to-brand-600 text-[0.95rem] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-all hover:from-brand-400 hover:to-brand-600 active:scale-[0.98]"
                   >
-                    {site.phone.display}
+                    <Icon name="whatsapp" className="size-4" />
+                    Escríbenos por WhatsApp
                   </a>
+                )}
+
+                <div
+                  className={`space-y-1 text-sm text-ink-500 dark:text-ink-400 ${mostrarTelefono ? 'mt-5' : ''}`}
+                >
+                  <p>{site.address.full}</p>
+                  {mostrarTelefono && (
+                    <a
+                      href={`tel:${site.phone.tel}`}
+                      className="block font-semibold text-ink-700 hover:underline dark:text-ink-200"
+                    >
+                      {site.phone.display}
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
