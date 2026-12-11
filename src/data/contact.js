@@ -1,5 +1,7 @@
 /** Contenido de la página Contacto. */
 
+import { site } from './site'
+
 export const contactCards = [
   {
     icon: 'map-pin',
@@ -15,16 +17,20 @@ export const contactCards = [
   {
     icon: 'phone',
     title: 'Llámanos',
-    link: { label: '+51 981 419 472', href: 'tel:+51981419472' },
+    link: { label: site.phone.display, href: `tel:${site.phone.tel}` },
     note: 'Lun - Vie: 9:00 AM - 5:00 PM',
   },
   {
     icon: 'whatsapp',
     title: 'WhatsApp',
-    link: { label: '+51 981 419 472', href: 'https://wa.me/51981419472', external: true },
+    link: {
+      label: site.phone.display,
+      href: `https://wa.me/${site.phone.whatsapp}`,
+      external: true,
+    },
     action: {
       label: 'Enviar Mensaje',
-      href: 'https://wa.me/51981419472',
+      href: `https://wa.me/${site.phone.whatsapp}`,
       external: true,
       icon: 'send',
     },

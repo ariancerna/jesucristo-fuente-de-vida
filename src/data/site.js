@@ -4,23 +4,32 @@
  * PAUSA TEMPORAL (pedida por el pastor el 11/12/2026, por un mes).
  *
  * Mientras esté en `true` se ocultan en todo el sitio:
- *   - el teléfono y WhatsApp (menú, pie, botón flotante, Inicio, Contacto,
- *     Nuevos, Ministerios, Facebook),
  *   - la sección «Nuestro equipo pastoral» de Nosotros,
- *   - la cuenta BCP y el Yape de Donaciones.
+ *   - la cuenta BCP y el Yape de Donaciones (están a nombre del pastor).
  *
- * Los datos NO se han borrado: siguen aquí (`site.phone`), en `about.js`
- * (`team`) y en `donations.js` (`bankDetails`, `yape`).
- *
- * Para volver a mostrarlo todo:
- *   1. Cambia esto a `false`.
- *   2. En index.html, vuelve a poner en el JSON-LD, debajo de "description":
- *        "telephone": "+51981419472",
+ * Los datos NO se han borrado: siguen en `about.js` (`team`) y en
+ * `donations.js` (`bankDetails`, `yape`). Para volver a mostrarlos, cambia
+ * esto a `false`.
  */
 export const ocultarDatosPastorales = true
 
-/** Atajo legible para los componentes. */
-export const mostrarTelefono = !ocultarDatosPastorales
+/**
+ * Teléfono y WhatsApp de contacto (menú, pie, botón flotante, Inicio,
+ * Contacto, Nuevos, Ministerios, Facebook y JSON-LD de index.html).
+ * Desde el 11/12/2026 es el número del secretario (`site.phone`).
+ * Pon `false` para ocultarlos en todo el sitio.
+ */
+export const mostrarTelefono = true
+
+/**
+ * Número del pastor, que era el de contacto antes de la pausa. Solo se
+ * guarda como referencia: no se muestra en ninguna parte.
+ */
+export const telefonoPastor = {
+  display: '+51 981 419 472',
+  tel: '+51981419472',
+  whatsapp: '51981419472',
+}
 
 export const site = {
   name: 'Jesucristo Fuente de Vida',
@@ -35,10 +44,11 @@ export const site = {
     full: 'Av. Lima 185, Huaral 15202, Lima, Perú',
     mapsUrl: 'https://maps.app.goo.gl/1WagWdjYSPv3ym5F7',
   },
+  /* Secretario de la iglesia */
   phone: {
-    display: '+51 981 419 472',
-    tel: '+51981419472',
-    whatsapp: '51981419472',
+    display: '+51 955 374 166',
+    tel: '+51955374166',
+    whatsapp: '51955374166',
   },
   email: 'iglesia.jcfv@gmail.com',
   office: {
