@@ -18,7 +18,6 @@ const Blog = lazy(() => import('./pages/Blog'))
 const Donaciones = lazy(() => import('./pages/Donaciones'))
 const Contacto = lazy(() => import('./pages/Contacto'))
 const Facebook = lazy(() => import('./pages/Facebook'))
-const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function PageLoader() {
@@ -113,14 +112,6 @@ export default function App() {
                 element={
                   <Page>
                     <Facebook />
-                  </Page>
-                }
-              />
-              <Route
-                path="/admin"
-                element={
-                  <Page>
-                    <Admin />
                   </Page>
                 }
               />

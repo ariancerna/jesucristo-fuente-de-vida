@@ -2,7 +2,7 @@
  * Publicaciones del blog.
  *
  * Estos datos son el RESPALDO empaquetado: el sitio intenta cargar primero
- * `/data/posts.json` (el archivo que edita el panel /admin) y, si no existe
+ * `/data/posts.json` (el contenido publicado) y, si no existe
  * o falla, usa esta copia. Para regenerar el JSON a partir de este archivo:
  * `node scripts/export-posts.mjs`.
  */

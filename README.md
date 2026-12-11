@@ -24,7 +24,7 @@ the original content while replacing the architecture underneath it.
 | Image pipeline | **sharp** | Build-time resize, mozjpeg recompression and WebP generation |
 | Hosting | **Vercel** | Static output with an SPA rewrite |
 
-Roughly 6,200 lines across 10 route components, 12 shared components and 9 data modules.
+Roughly 5,100 lines across 9 route components, 12 shared components and 8 data modules.
 
 ---
 
@@ -40,29 +40,21 @@ page, WhatsApp float and JSON-LD schema at once.
 This is the change that made the rest possible: the previous version had the same phone number
 written into eight separate HTML files.
 
-### Three-tier blog resolution with a static admin panel
+### Two-tier blog resolution
 
-The site has no backend, but non-technical church staff still need to publish posts. `useBlogData`
-resolves content through a priority cascade:
+The site has no backend. `useBlogData` resolves blog content through a priority cascade:
 
 ```js
-const [data, setData] = useState(() => readDraft() ?? published ?? defaultBlogData)
+const [data, setData] = useState(() => published ?? defaultBlogData)
 ```
 
-1. **Local draft** — what the admin is editing right now, held in `localStorage`. Only visible in
-   their own browser, so they can preview before shipping.
-2. **`/data/posts.json`** — fetched once per session and cached in a module-level variable. This is
+1. **`/data/posts.json`** — fetched once per session and cached in a module-level variable. This is
    what the public sees.
-3. **Bundled fallback** — `src/data/blog.js`, compiled into the JS. Guarantees the blog renders
+2. **Bundled fallback** — `src/data/blog.js`, compiled into the JS. Guarantees the blog renders
    even if the fetch fails or the JSON is missing.
 
-`/admin` is a client-only editor guarded by SHA-256 hashes. It writes drafts to `localStorage` and
-exports a `posts.json` for redeployment — it deliberately does not pretend to be a CMS, because a
-static host cannot back one. A companion Node script (`export-posts.mjs`) regenerates the JSON from
-the bundled fallback to keep both sources in sync.
-
-> The hashes ship in the public bundle and are unsalted. The panel keeps casual visitors out of an
-> editing UI; it is not an authentication boundary, and the code says so where it matters.
+Posts are edited in `src/data/blog.js`; a companion Node script (`export-posts.mjs`) regenerates
+`posts.json` from it to keep both sources in sync.
 
 ### Progressive images with a guaranteed fallback
 
@@ -92,7 +84,7 @@ boundary, and Rollup is configured to isolate React and Motion into their own ve
 manualChunks: { react: ['react', 'react-dom', 'react-router-dom'], motion: ['motion'] }
 ```
 
-A visitor who only reads the home page never downloads the admin panel, the donation flow or the
+A visitor who only reads the home page never downloads the blog, the donation flow or the
 contact form.
 
 ### A local icon registry instead of a CDN font
@@ -179,7 +171,7 @@ autodetects Vite, runs the build and serves `dist/`.
     ├── data/                   # All editable content, as plain modules
     ├── components/             # Navbar, Footer, PageHero, SmartImage, Icon, ui primitives
     ├── hooks/                  # useTheme, useBlogData
-    └── pages/                  # One per route, including the admin panel
+    └── pages/                  # One per route
 ```
 
 The contact form posts to Formspree, configured in `src/data/site.js`, with client-side validation

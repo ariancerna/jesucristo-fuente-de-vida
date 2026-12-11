@@ -1,32 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import { defaultBlogData } from '../data/blog'
-import { DRAFT_KEY } from '../data/adminConfig'
 
 /* Caché de módulo para el JSON publicado: se pide una sola vez por sesión. */
 let published = null
 
-/** Borrador del panel /admin guardado en este navegador, si existe. */
-function readDraft() {
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY)
-    const draft = raw ? JSON.parse(raw) : null
-    return draft?.posts?.length ? draft : null
-  } catch {
-    return null
-  }
-}
-
 /**
- * Datos del blog en tres niveles de prioridad:
- *   1. Borrador local del administrador (solo su navegador, cambios al instante).
- *   2. /data/posts.json publicado en el sitio.
- *   3. Respaldo empaquetado en el bundle.
+ * Datos del blog en dos niveles de prioridad:
+ *   1. /data/posts.json publicado en el sitio.
+ *   2. Respaldo empaquetado en el bundle.
  */
 export default function useBlogData() {
-  const [data, setData] = useState(() => readDraft() ?? published ?? defaultBlogData)
+  const [data, setData] = useState(() => published ?? defaultBlogData)
 
   useEffect(() => {
-    if (readDraft() || published) return
+    if (published) return
     const ctrl = new AbortController()
     fetch('/data/posts.json', { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : null))
