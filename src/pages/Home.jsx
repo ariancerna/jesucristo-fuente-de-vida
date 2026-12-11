@@ -17,7 +17,7 @@ import {
   VerseBlock,
 } from '../components/ui'
 
-import { maps, mostrarTelefono, site } from '../data/site'
+import { maps, mostrarTelefono, officeLines, site } from '../data/site'
 import { aboutCards, anexos, hero, schedule, stats, testimonials } from '../data/home'
 import { ministries } from '../data/ministries'
 
@@ -449,13 +449,11 @@ const contactItems = [
   {
     icon: 'clock',
     title: 'Horario de oficina',
-    content: (
-      <>
-        {site.office.days}
-        <br />
-        {site.office.hours}
-      </>
-    ),
+    content: officeLines.map((line) => (
+      <span key={line} className="block">
+        {line}
+      </span>
+    )),
   },
 ]
 

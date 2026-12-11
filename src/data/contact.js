@@ -77,8 +77,4 @@ export const directions = [
   },
 ]
 
-export const attentionSchedule = [
-  { day: 'Lunes - Viernes', time: '9:00 AM - 5:00 PM', note: 'Oficina administrativa' },
-  { day: 'Sábado', time: '9:00 AM - 6:00 PM', note: 'Solo con cita previa' },
-  { day: 'Domingo', time: '9:00 AM - 9:00 PM', note: 'Días de culto' },
-]
+export const attentionSchedule = site.office

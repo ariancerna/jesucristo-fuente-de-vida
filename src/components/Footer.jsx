@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
-import { footerLinks, mostrarTelefono, site, socials } from '../data/site'
+import { footerLinks, mostrarTelefono, officeLines, site, socials } from '../data/site'
 
 function LinkColumn({ group }) {
   return (
@@ -109,9 +109,11 @@ export default function Footer() {
               <li className="flex gap-3">
                 <Icon name="clock" className="mt-1 size-3.5 shrink-0 text-brand-400" />
                 <span>
-                  {site.office.days}
-                  <br />
-                  {site.office.hours}
+                  {officeLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </span>
               </li>
             </ul>

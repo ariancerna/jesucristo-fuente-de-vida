@@ -1,5 +1,7 @@
 /** Contenido de la página Donaciones. */
 
+import { officeLines } from './site'
+
 export const whyDonate = {
   title: '¿Por qué Donar?',
   text: 'La Biblia nos enseña sobre la bendición de dar. Cuando ofrendamos, no solo sostenemos la obra de Dios, sino que también participamos activamente en la extensión del evangelio y la edificación del cuerpo de Cristo.',
@@ -61,7 +63,7 @@ export const cashOptions = [
   {
     icon: 'building',
     title: 'En Oficina',
-    lines: ['Martes a Domingo de:', '9:00 AM a 1:00 PM', '3:00 PM a 10:00 PM'],
+    lines: officeLines,
   },
 ]
 

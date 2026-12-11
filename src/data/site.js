@@ -51,12 +51,21 @@ export const site = {
     whatsapp: '51955374166',
   },
   email: 'iglesia.jcfv@gmail.com',
-  office: {
-    days: 'Martes a domingo',
-    hours: '9:00 AM – 1:00 PM | 3:00 PM – 10:00 PM',
-  },
+  /* Horario de atención: un solo lugar para todo el sitio (pie, Inicio,
+     Contacto y Donaciones). Si cambia, actualiza también el JSON-LD de
+     index.html («openingHoursSpecification»). */
+  office: [
+    { day: 'Lunes - Viernes', time: '9:00 AM - 5:00 PM', note: 'Oficina administrativa' },
+    { day: 'Sábado', time: '9:00 AM - 6:00 PM', note: 'Solo con cita previa' },
+    { day: 'Domingo', time: '9:00 AM - 9:00 PM', note: 'Días de culto' },
+  ],
   formspree: 'https://formspree.io/f/xkovbvqg',
 }
+
+/** El horario en líneas cortas, para el pie, Inicio y Donaciones. */
+export const officeLines = site.office.map(
+  (s) => `${s.day}: ${s.time}${s.day === 'Sábado' ? ' (con cita)' : ''}`,
+)
 
 export const whatsappLink = (mensaje) =>
   `https://wa.me/${site.phone.whatsapp}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ''}`
