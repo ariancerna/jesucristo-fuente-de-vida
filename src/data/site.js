@@ -16,7 +16,7 @@ export const ocultarDatosPastorales = true
 /**
  * Teléfono y WhatsApp de contacto (menú, pie, botón flotante, Inicio,
  * Contacto, Nuevos, Ministerios, Facebook y JSON-LD de index.html).
- * Desde el 11/12/2026 es el número del secretario (`site.phone`).
+ * Desde el 11/12/2026 es el número del encargado de las redes sociales (`site.phone`).
  * Pon `false` para ocultarlos en todo el sitio.
  */
 export const mostrarTelefono = true
@@ -44,7 +44,7 @@ export const site = {
     full: 'Av. Lima 185, Huaral 15202, Lima, Perú',
     mapsUrl: 'https://maps.app.goo.gl/1WagWdjYSPv3ym5F7',
   },
-  /* Secretario de la iglesia */
+  /* Encargado de las redes sociales de la iglesia */
   phone: {
     display: '+51 955 374 166',
     tel: '+51955374166',
